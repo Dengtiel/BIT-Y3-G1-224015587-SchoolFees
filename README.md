@@ -8,6 +8,7 @@
 | **Repository** | `BIT-Y3-G1-224015587-SchoolFees` |
 | **Project title** | Online School Fees Management |
 | **Description** | Track student balances, payments and receipts. |
+| **Demo video** | [Watch on Google Drive](https://drive.google.com/file/d/179VFI9x4u9mvYGhL7lrhcby9RKgJOayD/view?usp=sharing) |
 
 FeeTrack is a web application a school bursar uses to register students, bill each student per term, record payments (Cash, Mobile Money, Bank Transfer or Card), print receipts and see outstanding balances in real time.
 
@@ -201,7 +202,11 @@ Add screenshots of the main screens to `docs/screenshots/` for the submission: l
 
 ---
 
-## 10. Demo script (2–3 minutes)
+## 10. Demo video and script (2–3 minutes)
+
+**Demo video:** <https://drive.google.com/file/d/179VFI9x4u9mvYGhL7lrhcby9RKgJOayD/view?usp=sharing>
+
+The video covers these steps:
 
 1. Register a new account and show that it is a **viewer** with no edit buttons.
 2. Log in as **bursar**. On the dashboard, point out the totals and the collection rate.
