@@ -165,6 +165,14 @@ An unauthenticated call returns `401 {"ok":false,"error":"Unauthenticated"}`.
 
 The JavaScript client in `app.js` builds the DOM with `textContent` and never uses `innerHTML`, so API data can't inject HTML.
 
+**Live search response** (`api/students/search&q=achol`):
+
+![JSON API response](docs/screenshots/12-api-json.png)
+
+**Payment form:** typing a name calls the search API, and choosing a student loads their outstanding fees through `api/students/fees`.
+
+![Payment form autocomplete](docs/screenshots/07-payment-autocomplete.png)
+
 ---
 
 ## 8. Security summary
@@ -198,7 +206,11 @@ Last run (PHP 8.2.12, MariaDB 10.4.32, XAMPP Apache):
 == Result: 37 passed, 0 failed
 ```
 
-Add screenshots of the main screens to `docs/screenshots/` for the submission: login, dashboard, live search, payment form, receipt, and the mobile view.
+**Validation failure paths (screenshots):**
+
+| Client-side validation on registration | Overpayment blocked on the payment form |
+|---|---|
+| ![Register validation](docs/screenshots/02-register-validation.png) | ![Overpayment blocked](docs/screenshots/08-payment-overpayment-blocked.png) |
 
 ---
 
@@ -219,15 +231,40 @@ The video covers these steps:
 
 ---
 
-## 11. Submission checklist
+## 11. Screenshots
 
-```bash
-git init
-git add .
-git commit -m "FeeTrack: Online School Fees Management"
-git branch -M main
-git remote add origin https://github.com/<your-username>/BIT-Y3-G1-224015587-SchoolFees.git
-git push -u origin main
-```
+### Login
+![Login](docs/screenshots/01-login.png)
 
-Then, on GitHub, go to **Settings → Collaborators** and add `bemmy2005`. Submit the repo URL and a summary on the LMS.
+### Dashboard
+Totals, collection rate and recent payments.
+
+![Dashboard](docs/screenshots/03-dashboard.png)
+
+### Students with live search
+Results update as you type, without reloading the page.
+
+![Students live search](docs/screenshots/04-students-live-search.png)
+
+### Student profile
+Fee records per term and payment history.
+
+![Student profile](docs/screenshots/05-student-profile.png)
+
+### Fees
+![Fees](docs/screenshots/06-fees.png)
+
+### Payments
+![Payments](docs/screenshots/10-payments.png)
+
+### Printable receipt
+![Receipt](docs/screenshots/09-receipt.png)
+
+### User management (admin only)
+![Users](docs/screenshots/11-users.png)
+
+### Mobile view
+
+| Students on a phone | Navigation menu open |
+|---|---|
+| <img src="docs/screenshots/13-mobile-students.png" width="300" alt="Mobile students"> | <img src="docs/screenshots/14-mobile-menu.png" width="300" alt="Mobile menu"> |
