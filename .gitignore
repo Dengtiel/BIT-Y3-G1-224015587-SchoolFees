@@ -1,0 +1,10 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local overrides / logs
+*.log
+.env
+app/config/config.local.php
