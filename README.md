@@ -31,21 +31,7 @@ Built with **vanilla PHP 8 (MVC), MySQL/MariaDB (PDO), HTML5, CSS3 and JavaScrip
 
 ---
 
-## 2. Rubric mapping
-
-| Criterion | Where it is satisfied |
-|---|---|
-| **Database design (4 entities, PK/FK, 3NF)** | [database/schema.sql](database/schema.sql) has `users`, `students`, `fees` and `payments`. Each table has a PK and named constraints. `fees.student_id → students` and `payments.fee_id → fees` are foreign keys with `ON DELETE RESTRICT`. There are UNIQUE keys on reg_number, receipt_no, username, email and (student_id, term), plus CHECK constraints. See §5. |
-| **PHP server-side logic + prepared statements** | MVC layout: `app/controllers`, `app/models`, `app/views`, with `public/index.php` as the front controller. All SQL goes through **PDO prepared statements** (`ATTR_EMULATE_PREPARES=false`). Payments run in transactions with `SELECT … FOR UPDATE`. |
-| **Front-end (HTML/CSS/JS, responsive, validation)** | Semantic HTML5, [style.css](public/assets/css/style.css) (mobile-first, print styles), and [app.js](public/assets/js/app.js), which handles client-side validation (constraint API plus custom rules), the password-strength meter and delete confirmation. |
-| **Async feature (Fetch/JSON API)** | Live student search, payment-form student autocomplete that loads that student's outstanding fees, and dashboard stats refresh. See §7. |
-| **Security** | `htmlspecialchars` through `e()` on every output, a CSRF token checked on **every POST**, server-side `Validator`, `password_hash`, session hardening, role-based access, a CSP header with no inline JS/CSS, `X-Frame-Options`, and `.htaccess` blocking `app/` and `database/`. |
-| **Working CRUD for all 4 entities** | Students, Fees, Payments and Users all have create, read, update and delete. |
-| **Documentation, GitHub, demo, tests** | This README, [docs/TEST_PLAN.md](docs/TEST_PLAN.md) (36 test cases), and the automated script [tests/e2e_test.sh](tests/e2e_test.sh). |
-
----
-
-## 3. Setup (XAMPP on Windows)
+## 2. Setup (XAMPP on Windows)
 
 > The development PC runs XAMPP with **Apache on port 8080** and **MySQL on port 3307**, because Windows already uses port 3306. If your XAMPP uses the default ports (80 and 3306), drop `:8080` from the URLs and set the port in `config.php` to `3306`.
 
@@ -85,7 +71,7 @@ Set `APP_DEBUG=1` to show error details while developing.
 
 ---
 
-## 4. Project structure
+## 3. Project structure
 
 ```
 BIT-Y3-G1-224015587-SchoolFees/
@@ -108,7 +94,7 @@ BIT-Y3-G1-224015587-SchoolFees/
 
 ---
 
-## 5. Database design
+## 4. Database design
 
 ```
 users (user_id PK, username UQ, email UQ, password_hash, role, created_at)
@@ -127,7 +113,7 @@ students (student_id PK, reg_number UQ, full_name, class_level)
 
 ---
 
-## 6. Routes
+## 5. Routes
 
 All routes go through `public/index.php?r=<route>`. Every POST requires a valid `csrf_token`.
 
@@ -153,7 +139,7 @@ All routes go through `public/index.php?r=<route>`. Every POST requires a valid 
 
 ---
 
-## 7. JSON API
+## 6. JSON API
 
 | Endpoint | Parameters | Example response |
 |---|---|---|
@@ -175,7 +161,7 @@ The JavaScript client in `app.js` builds the DOM with `textContent` and never us
 
 ---
 
-## 8. Security summary
+## 7. Security summary
 
 | Threat | Mitigation |
 |---|---|
@@ -190,7 +176,7 @@ The JavaScript client in `app.js` builds the DOM with `textContent` and never us
 
 ---
 
-## 9. Test evidence
+## 8. Test evidence
 
 * The full manual test plan with 36 cases (happy and failure paths) is in [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
 * The automated end-to-end script runs every case over HTTP:
@@ -214,7 +200,7 @@ Last run (PHP 8.2.12, MariaDB 10.4.32, XAMPP Apache):
 
 ---
 
-## 10. Demo video and script (2–3 minutes)
+## 9. Demo video and script (2–3 minutes)
 
 **Demo video:** <https://drive.google.com/file/d/179VFI9x4u9mvYGhL7lrhcby9RKgJOayD/view?usp=sharing>
 
@@ -231,7 +217,7 @@ The video covers these steps:
 
 ---
 
-## 11. Screenshots
+## 10. Screenshots
 
 ### Login
 ![Login](docs/screenshots/01-login.png)
